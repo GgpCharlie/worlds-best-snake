@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tema Games</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        /* Fonts are self-hosted, same as the games: nothing on this page is fetched from
+           another server, so it looks the same with no internet. Same files and weights as
+           the old Google import, kept in games/vendor/fonts/ with their licences. */
+        @import url('games/vendor/fonts/orbitron.css');
+        @import url('games/vendor/fonts/rajdhani.css');
 
         * {
             margin: 0;
@@ -498,11 +502,11 @@
         <!-- Stats -->
         <div class="stats-bar">
             <div class="stat">
-                <div class="stat-number">16</div>
+                <div class="stat-number">17</div>
                 <div class="stat-label">Games</div>
             </div>
             <div class="stat">
-                <div class="stat-number">16</div>
+                <div class="stat-number">17</div>
                 <div class="stat-label">Playable</div>
             </div>
             <div class="stat">
@@ -512,7 +516,7 @@
         </div>
 
         <!-- Playable Games -->
-        <h2 class="section-title">Play Now <span class="count">16 games</span></h2>
+        <h2 class="section-title">Play Now <span class="count">17 games</span></h2>
         <div class="games-grid">
             <a href="games/snake.html" class="game-card">
                 <div class="card-image">
@@ -737,24 +741,20 @@
                     <span class="badge playable"><span class="dot"></span>Playable</span>
                 </div>
             </a>
-        </div>
 
-        <!-- Coming Soon -->
-        <h2 class="section-title">Coming Soon <span class="count">1 game</span></h2>
-        <div class="games-grid">
-            <div class="game-card coming-soon">
+            <a href="games/bramble-defense.html" class="game-card">
                 <div class="card-image">
-                    <img src="images/kritter_wars.png" alt="Kritter Wars">
+                    <img src="images/bramble_defense.jpg" alt="Bramble Defense">
                 </div>
                 <div class="card-body">
                     <div class="card-header">
-                        <h2>KRITTER WARS</h2>
+                        <h2>BRAMBLE DEFENSE</h2>
                         <div class="play-icon"></div>
                     </div>
-                    <p>Command an army of bugs and battle for the garden</p>
-                    <span class="badge coming-soon"><span class="dot"></span>Coming Soon</span>
+                    <p>Plant a grove of towers and hold the heartwood for 40 rounds</p>
+                    <span class="badge playable"><span class="dot"></span>Playable</span>
                 </div>
-            </div>
+            </a>
         </div>
 
         <footer>
