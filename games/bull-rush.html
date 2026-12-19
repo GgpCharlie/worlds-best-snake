@@ -874,13 +874,14 @@ const items = [];
 const deco = [];
 const tum  = [];
 const SHAPE = {
-cactus: { w: 46, d: 46, h: 96,  b: 0,   pass: 'jump' },
-barrel: { w: 56, d: 44, h: 72,  b: 0,   pass: 'jump' },
-rock:   { w: 62, d: 48, h: 52,  b: 0,   pass: 'jump' },
-wagon:  { w: 104, d: 116, h: 216, b: 0,   pass: 'lane' },
-chute:  { w: 108, d: 34, h: 46,  b: 78,  pass: 'duck' },
-bull:   { w: 100, d: 96, h: 116, b: 0,  pass: 'stomp' }
+cactus: { cw: 17, cd: 30, h: 96,  b: 0,   pass: 'jump' },
+barrel: { cw: 25, cd: 30, h: 72,  b: 0,   pass: 'jump' },
+rock:   { cw: 29, cd: 30, h: 52,  b: 0,   pass: 'jump' },
+wagon:  { cw: 46, cd: 40, h: 216, b: 0,   pass: 'lane' },
+chute:  { cw: 50, cd: 30, h: 46,  b: 78,  pass: 'duck' },
+bull:   { cw: 42, cd: 64, h: 116, b: 0,   pass: 'stomp' }
 };
+const BODY_W = 18, BODY_D = 32;
 const JUMP_V = 1000, GRAV = 2750, ROLL_T = 0.55;
 initScenery();
 resize();
@@ -994,7 +995,7 @@ addItem(pick(['nug', 'magnet', 'x2', 'bull', 'charm', 'x2']), LANES[pick(G.free)
 }
 function addObs(kind, lane, z){
 const s = SHAPE[kind];
-const o = { t: kind, kind: kind, lane: lane, x: LANES[lane], z: z, w: s.w, d: s.d, h: s.h, b: s.b, pass: s.pass, seed: rint(0, 6), dead: false };
+const o = { t: kind, kind: kind, lane: lane, x: LANES[lane], z: z, cw: s.cw, cd: s.cd, h: s.h, b: s.b, pass: s.pass, seed: rint(0, 6), dead: false };
 if (kind === 'bull') { o.state = 'stalk'; o.rage = 0; o.timer = rnd(0.3, 0.9); o.phase = rnd(0, 6); }
 obs.push(o);
 return o;
@@ -1059,7 +1060,7 @@ const o = obs[i];
 o.z -= ds;
 if (o.kind === 'bull') bullBrain(o, ds, dt);
 if (o.dead || o.z < -260) { obs.splice(i, 1); continue; }
-if (o.z < 26 && o.z + o.d > -24 && Math.abs(o.x - P.x) < o.w * 0.5 + 26) {
+if (Math.abs(o.z - 2) < (o.cd + BODY_D) * 0.5 && Math.abs(o.x - P.x) < o.cw + BODY_W) {
 if (G.bullT > 0) { smash(o); continue; }
 const top = P.y + (P.roll > 0 ? 46 : 116);
 if (P.y < o.b + o.h && top > o.b + 4) {
